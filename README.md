@@ -2,33 +2,28 @@
 
 Sito personale statico, leggero, gratuito e portabile su qualsiasi host (GitHub Pages, Cloudflare Pages, Netlify, Vercel o server proprio).
 
-## Avvio locale
+## Pubblicare su `occorgc.github.io` (una sola volta)
 
-```bash
-npm install
-npm run dev
-```
+1. Fai il push di questi file nel repository `occorgc.github.io` (dal pulsante GitHub in AI Studio oppure tramite `git push`).
+2. Su GitHub apri **Settings → Pages → Build and deployment → Source** e seleziona **GitHub Actions**.
+3. Da quel momento, ogni volta che modifichi un file direttamente da GitHub e fai **Commit changes**, il workflow `.github/workflows/deploy.yml` compila e aggiorna automaticamente `https://occorgc.github.io/` in circa 1 minuto.
 
-Il server di sviluppo si avvia su `http://localhost:3000`.
+## Come modificare tutto direttamente da GitHub (senza installare nulla)
 
-## Build statica (per qualsiasi host)
+Apri i file nella cartella `src/content/`, clicca l'icona della matita (**Edit this file**) e salva con **Commit changes**:
 
-```bash
-npm run build
-```
+- **Profilo, saluto, mini-CV, link e nuove sezioni** → `src/content/site.ts`
+  - Per aggiungere una nuova sezione al menu superiore aggiungi un oggetto dentro `SECTIONS` scegliendo il `template` (`writing`, `gallery`, `projects` oppure `blocks`).
+- **Aggiungere testi, frasi o LaTeX** → `src/content/writings.ts`
+  - `kind: 'frase'` per frasi brevi/citazioni; `kind: 'testo'` per appunti più lunghi.
+  - Per il LaTeX scrivi `$formula$` dentro il testo oppure `'$$formula$$'` come paragrafo centrato (ricorda di raddoppiare gli slash nei testi TypeScript, es. `\\frac{1}{2}`).
+- **Aggiungere foto** →
+  1. Vai nella cartella `public/photos/`, clicca **Add file → Upload files** e carica la foto (es. `tramonto.jpg`).
+  2. Apri `src/content/photos.ts` e aggiungi una voce con `src: './photos/tramonto.jpg'`.
+- **Aggiungere progetti (Testo, LaTeX, PDF, Immagini, Video, Link)** →
+  1. Se hai un PDF, caricalo in `public/docs/` (es. `tesi.pdf`).
+  2. Apri `src/content/projects.ts` e aggiungi un progetto combinando i blocchi `text`, `latex`, `pdf` (`url: './docs/tesi.pdf'`), `image`, `gallery`, `video` e `links`.
 
-La cartella `dist/` contiene il sito completo con percorsi relativi e routing hash (`#/foto`, `#/progetti/...`), pronto da caricare ovunque senza configurazioni server.
+## Cambiare host in futuro
 
-## Come personalizzare e aggiungere contenuti
-
-Tutto è raccolto in `src/content/`:
-
-1. **Profilo, mini-CV, link e nuove sezioni** → `src/content/site.ts`
-   - Per aggiungere una nuova pagina al menu (es. `CV`, `Video`, `Note`), aggiungi un solo oggetto a `SECTIONS` scegliendo un `template` (`writing`, `gallery`, `projects` oppure `blocks` per una pagina libera).
-2. **Testi e frasi** → `src/content/writings.ts`
-   - Usa `kind: 'frase'` per citazioni/pensieri brevi o `kind: 'testo'` per appunti lunghi (puoi usare `$LaTeX$` in linea e `$$...$$` a blocco).
-3. **Foto e album** → `src/content/photos.ts`
-   - Aggiungi le tue foto in `src/assets/images/` (o `public/photos/`) e registrala negli album di `photos.ts`.
-4. **Progetti componibili (Testo, LaTeX, PDF, Immagini, Video, Link)** → `src/content/projects.ts`
-   - Salva eventuali PDF in `public/docs/` e collegali con `url: './docs/tuo-file.pdf'`.
-   - Aggiungi blocchi `text`, `latex`, `pdf`, `image`, `gallery`, `video` o `links` nell'ordine che preferisci.
+Esegui `npm run build` (oppure collega il repo a Cloudflare Pages / Netlify / Vercel indicando `npm run build` come comando e `dist` come cartella di output). Tutto funziona senza modifiche.
